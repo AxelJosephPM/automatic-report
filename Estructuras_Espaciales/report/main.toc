@@ -1,0 +1,6 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Problema 1 - Barras}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Enunciado del problema}{2}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Solución}{3}{subsubsection.1.1.1}%
+\contentsline {section}{\numberline {2}Anexo A: Matriz de rigidez global general para el caso A}{8}{section.2}%
+\contentsline {section}{\numberline {3}Anexo B: Matriz de rigidez global general para el caso B}{9}{section.3}%

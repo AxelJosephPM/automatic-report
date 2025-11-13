@@ -1,0 +1,75 @@
+\documentclass[a4paper]{article} 
+\usepackage{header/plantilla_informe_axel}
+\usepackage{standalone} % Necesario para importar archivos standalone
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        %\includegraphics[width=4cm]{logo.png} % Reemplazar con el logo de tu institución
+        %\vspace{1cm}
+        
+        {\Huge \bfseries Estructuras Espaciales}\\
+        \vspace{0.5cm}
+        {\Large \textit{Problemas de Métodos de Elementos Finitos}}\\
+        \vfill
+        
+        {\Large Autor: Axel Joseph Patiño Mongelós}\\
+        {\Large Universidad Rey Juan Carlos}\\
+        \vfill
+        
+        {\Large \today}
+    \end{center}
+\end{titlepage}
+
+
+%\maketitle
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\input{sections/sec1.tex}
+
+\vspace{5pt} % Espacio vertical pequeño
+
+
+%\input{sections/sec2.tex}
+
+
+\newpage
+
+
+
+\begin{landscape}
+    \section{Anexo A: Matriz de rigidez global general para el caso A}
+    
+    %\thispagestyle{empty} % Sin encabezado ni pie de página
+    \vspace*{\fill} % Centrado verticalmente
+    \centering
+    \scalebox{0.35}{$\left[\input{sections/sec1_results/matriz_rig_glob.tex}\right]$}
+    \vspace*{\fill}
+\end{landscape}
+
+% Restauramos la configuración de márgenes del resto del documento
+\restoregeometry
+
+\newpage
+
+
+\begin{landscape}
+    \section{Anexo B: Matriz de rigidez global general para el caso B}
+    %\thispagestyle{empty} % Sin encabezado ni pie de página
+    \vspace*{\fill} % Centrado verticalmente
+    \centering
+    \scalebox{0.3}{$\left[\input{sections/sec1_results/matriz_rig_glob2.tex}\right]$}
+    \vspace*{\fill}
+\end{landscape}
+
+% Restauramos la configuración de márgenes del resto del documento
+\restoregeometry
+
+\end{document}

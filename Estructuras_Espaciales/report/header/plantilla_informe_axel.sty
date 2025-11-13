@@ -1,0 +1,43 @@
+\ProvidesPackage{header/plantilla_informe_axel} % Nombre del paquete
+
+\usepackage{datetime}
+%\usepackage[a4paper, margin=1in]{geometry} % Ajusta los márgenes según tu preferencia
+\usepackage[spanish]{babel} % Para escribir en español
+\usepackage[utf8]{inputenc} % Para caracteres especiales
+\usepackage[T1]{fontenc} % Codificación de fuentes
+\usepackage{amsmath, amssymb, amsthm} % Paquetes matemáticos
+\usepackage{graphicx} % Para incluir imágenes
+\usepackage{hyperref} % Para enlaces y referencias
+\usepackage{enumitem} % Para personalizar listas
+\usepackage{tocloft} % Índice personalizado
+\usepackage{fancyhdr}
+\usepackage{multicol}  % Necesario para el manejo de múltiples columnas
+\usepackage{tikz,lipsum,lmodern}
+\usepackage[most]{tcolorbox}
+\setlength{\headheight}{32.135pt} % Ajusta la altura según lo que sugiere el error
+%\usepackage{gensymb}
+\usepackage{float} % Para fijar con [H]
+\usepackage{titling}   % Para modificar la portada
+
+\usepackage{xcolor}    % Para colores
+\usepackage{geometry}  % Para definir márgenes
+
+\usepackage{pdflscape} % Para rotar la página
+
+%-------------------------(ENCABEZADO LOGO EIF Y TÍTULO DEL INFORME)------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=4cm]{figures/logo-eif.png}}
+\fancyhead[R]{Informe Estructuras Espaciales \quad \thepage}
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm} % Ajusta los márgenes según tus preferencias
+%-------------------------------------------------------------------------------------------------------------
+
+% Configuración de la portada
+\pretitle{\begin{center}\Huge\bfseries\color{blue}} % Estilo del título
+    \posttitle{\end{center}\vspace{1cm}}
+    
+    \preauthor{\begin{center}\large\scshape} % Estilo del autor
+    \postauthor{\end{center}\vspace{1cm}}
+    
+    \predate{\begin{center}\large} % Estilo de la fecha
+    \postdate{\end{center}\vspace{2cm}}

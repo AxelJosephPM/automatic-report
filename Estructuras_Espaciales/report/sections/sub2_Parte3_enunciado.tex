@@ -1,0 +1,21 @@
+\subsection{PARTE 3: APLICACIÓN A UNA ESTRUCTURA TIPO PÓRTICO}
+
+Se tiene ahora la estructura de la imagen que se muestra a continuación. Esta estructura tendrá una fuerza distribuida por unidad de volumen igual a 
+\[
+P_0 \left[ \left(\frac{x}{L}\right) + \frac{1}{8} \left(\frac{x}{L}\right)^3 \right]
+\]
+en el elemento que va entre los nodos 2 y 3, donde \( x \) está definida como coordenada local del elemento y su origen está definido en el nodo global 2. La estructura también tiene aplicadas unas fuerzas puntuales \( F \) y \( 2F \) en los elementos entre los nodos 3 y 4, y 1 y 2 respectivamente, a la mitad de sus longitudes.
+
+Vamos a realizar un estudio con 4 elementos que permiten tracción/compresión y flexión (elementos tipo \textit{frame}). Las propiedades de dicha estructura son las mismas que las de la viga estudiada, salvo en el caso del elemento que se encuentra entre los nodos 2 y 4, que tiene un módulo de Young igual al doble que el resto.
+
+
+
+\begin{enumerate}
+    \item[6)] Definir los grados de libertad de la estructura global, identificando aquellos que corresponderían a un elemento tipo barra y a un elemento tipo viga.
+    
+    \item[7)] Escribir la matriz de rigidez a flexión y a tracción/compresión de cada uno de los elementos. Ensamblar ambas matrices en una matriz de rigidez total (flexión + tracción/compresión) para cada uno de los elementos.
+    
+    \item[8)] Calcular el vector de fuerzas generalizadas.
+    
+    \item[9)] Resolver el sistema, bien de manera manual, bien utilizando un software de resolución de sistemas lineales. Trazar los diagramas de esfuerzos y momentos.
+\end{enumerate}

@@ -1,0 +1,78 @@
+\subsubsection{Solución}
+
+El número de grados de libertad es igual al número de nodos multiplicado por la cantidad de posibles desplazamientos de cada uno.
+
+En este caso, hay 2 nodos, y cada uno puede desplazarse en dirección vertical y rotar. Por lo tanto, el número total de grados de libertad es 4.
+
+\vspace{10pt}
+
+\textbf{Fuerzas asociadas a la distribución de cargas}
+
+Calculamos las fuerzas equivalentes en cada nodo:
+
+\begin{equation*}
+    {f_e} = \int_{0}^{L}N(x) p(x) = \int_{0}^{L} \begin{bmatrix} N_{1u} \\ N_{1\varphi} \\ N_{1u} \\ N_{2\varphi} \end{bmatrix} \rho g A dx
+\end{equation*}
+
+donde 
+
+\begin{equation*}
+    N_{1u}(x) = 1 - 3(\frac{x}{L})^2 + 2(\frac{x}{L})^3 \qquad N_{1\varphi}(x) = -x + 2\frac{x^2}{L} - \frac{x^3}{L^2}
+\end{equation*}
+\begin{equation*}
+    N_{2u}(x) = 3(\frac{x}{L})^2 - 2(\frac{x}{L})^3 \qquad N_{2\varphi}(x) = \frac{x^2}{L} - \frac{x^3}{L^2}
+\end{equation*}
+
+son las funciones interpolación para cada nodo. Por lo que la fuerzas y momentos equivalentes a cada nodo son:
+
+\begin{equation*}
+    {f_e} = 
+\end{equation*}
+
+\vspace{10pt}
+
+\textbf{Plantear el sistema lineal del modelo y resolverlo}
+
+Sabiendo que la matriz de rigidez local para un elemento beam es
+
+\textbf{INSERTAR MATRIZZSZ}
+
+planteamos la ec. de equilíbrio 
+
+\textbf{iNSERTAR MATRIZZSZ}
+
+Para resolver el sistema aplicamos las condiciones de contorno $u_{1z} = u_{2z} = 0$. Pudiendo así eliminar la primera y tercera fila y columna de la matriz de rigidez, obteniendo la ec. reducida del sistema:
+
+\textbf{INsertar ec. reducida}
+
+Resolvemos el sistema:
+
+\textbf{INsertar SOLL}
+
+\vspace{10pt}
+
+\textbf{Calcular la flecha/desplazamiento en el punto medio de la viga}
+
+La taryectoria de la línea de flexión viene dada porÑ
+
+\begin{equation*}
+    u^{e}_{z}(x) = N_{1\varphi}(x) \varphi_{1y} + N_{2\varphi}(x) \varphi_{2y}
+\end{equation*}
+\begin{equation*}
+    = (-x + 2\frac{x^2}{L} - \frac{x^3}{L^2}) (INSERTAR \varphi_{1y}) + (\frac{x^2}{L} - \frac{x^3}{L^2}) (INSERTAR \varphi_{1y})
+\end{equation*}
+\begin{equation*}
+    = INSERTARRESULTADO
+\end{equation*}
+
+\vspace{10pt}
+
+\textbf{Comparación de la solución obtenida con la solución analítica aplicando teoría de vigas}
+
+COMPARAR CON GRAFICAS
+
+\vspace{10pt}
+
+\textbf{esfuerzo cortante y de momento de flexión sobre el elemento}
+
+COMPARAR CON GRAFICAS

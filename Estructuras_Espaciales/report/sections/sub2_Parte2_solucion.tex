@@ -1,0 +1,57 @@
+\subsubsection{Solución}
+
+Definimos los nodos y los elementos como se muestra en la figura:
+
+\textbf{INSERTAR FIGURA}
+
+Tenemos que las matrices de rigidez local para cada elemento son:
+
+\textbf{INSERTAR matrices }
+
+Ensamblamos así la matriz de rigidez global del sistema:
+
+\textbf{INSERTAR matriz global}
+
+\vspace{10pt}
+
+\textbf{Fuerzas asociadas a la distribución de cargas}
+
+Calculamos la cartga equivalente para cada elemento:
+
+Para hacer más prácticos los cálculos, trabajaremos sobre la longitud total $L$ y al final sustituiremos su valor por $L/2$
+
+\begin{equation*}
+    {f_I} = \int_{0}^{L}N(x) p(x) = \int_{0}^{L} \begin{bmatrix} N_{1u} \\ N_{1\varphi} \\ N_{1u} \\ N_{2\varphi} \end{bmatrix} \rho g A dx = RESULTADO
+\end{equation*}
+\begin{equation*}
+    L := L/2 \rightarrow {f^{e}_{I}} =
+\end{equation*}
+
+\vspace{10pt}
+
+\begin{equation*}
+    {f_II} = \int_{0}^{L}N(x) p(x) = \int_{0}^{L} \begin{bmatrix} N_{1u} \\ N_{1\varphi} \\ N_{1u} \\ N_{2\varphi} \end{bmatrix} \rho g A dx = RESULTADO
+\end{equation*}
+\begin{equation*}
+    L := L/2 \rightarrow {f^{e}_{II}} =
+\end{equation*}
+
+\vspace{10pt}
+
+\textbf{Plantear el sistema lineal del modelo y resolverlo}
+
+Planteamos la ec. de equilíbrio del sistema:
+
+\textbf{INSERTAR EC}
+
+Para resolver el sistema aplicamos las condiciones de contorno $u_{1z} = u_{2z} = 0$. Pudiendo así eliminar la primera y tercera fila y columna de la matriz de rigidez, obteniendo la ec. reducida del sistema:
+
+\textbf{INSERTAR EC}
+
+Resolvemos el sistema:
+
+\textbf{INsertar SOLL}
+
+\vspace{10pt}
+
+\textbf{Comparación de la solución obtenida con la solución analítica aplicando teoría de vigas}

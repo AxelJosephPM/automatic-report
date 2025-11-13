@@ -1,0 +1,322 @@
+\subsubsection{Solución}
+
+El número de grados de libertad es igual al número de nodos multiplicado por la cantidad de posibles desplazamientos de cada uno.
+
+En este caso, hay 4 nodos, y cada uno puede desplazarse en dirección vertical y horizontal. Por lo tanto, el número total de grados de libertad es 8.
+
+\vspace{10pt}
+
+\textbf{Caso A}
+
+\vspace{10pt}
+
+\textbf{Numerar los elementos, escribir la matriz de conectividad y las matrices de rigidez local
+y global a tracción/compresión de cada uno de los 5 elementos.}
+
+Para abordar el problema enumeramos los elementos como se muestra en la figura:
+
+\begin{figure}[H]  % [H] fuerza la imagen en el lugar exacto
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/elementos1.png}
+    \label{fig:figura_elementos1}
+\end{figure}
+
+Definimos la matriz de conectividad:
+\[
+\begin{bmatrix}
+1 & 2 \\
+1 & 3 \\
+2 & 3 \\
+2 & 4 \\
+3 & 4 \\
+\end{bmatrix}
+\]
+
+Teniendo en cuenta la orientación de cada elemento, como se muestra en la figura, tenemos que las matrices de rigidez local para cada elemento serán:
+
+\begin{figure}[H]  % [H] fuerza la imagen en el lugar exacto
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/angulos1.png}
+    \label{fig:figura_angulos1}
+\end{figure}
+
+
+$K^e_I = \input{sections/sec1_results/mat_rig_local1.tex} = \input{sections/sec1_results/mat_rig_local1_eval.tex}$,
+\vspace{5pt}
+$K^e_{II} = \input{sections/sec1_results/mat_rig_local2.tex} = \input{sections/sec1_results/mat_rig_local2_eval.tex}$
+\vspace{5pt}
+$K^e_{III} = \input{sections/sec1_results/mat_rig_local3.tex} = \input{sections/sec1_results/mat_rig_local3_eval.tex} $,
+\vspace{5pt}
+$K^e_{VI} = \input{sections/sec1_results/mat_rig_local4.tex} = \input{sections/sec1_results/mat_rig_local4_eval.tex} $
+\vspace{5pt}
+$K^e_{V} = \input{sections/sec1_results/mat_rig_local5.tex} = \input{sections/sec1_results/mat_rig_local5_eval.tex} $
+\vspace{10pt}
+
+
+Así se tiene que las matrices de rigidez globales de cada elemento serán:
+
+\vspace{5pt}
+
+\scalebox{0.7}{$K^G_I = \left[\input{sections/sec1_results/mat_rig_global1.tex}\right] = \left[\input{sections/sec1_results/mat_rig_global1_eval.tex}\right]$}
+
+\vspace{5pt}
+
+\scalebox{0.7}{$K^G_{II} = \left[\input{sections/sec1_results/mat_rig_global2.tex}\right]  = \left[\input{sections/sec1_results/mat_rig_global2_eval.tex}\right] $}
+
+\vspace{5pt}
+
+\scalebox{0.63}{$K^G_{III} = \left[\input{sections/sec1_results/mat_rig_global3.tex}\right]  = \left[\input{sections/sec1_results/mat_rig_global3_eval.tex}\right]  $}
+
+\vspace{5pt}
+
+\scalebox{0.7}{$K^G_{VI} = \left[\input{sections/sec1_results/mat_rig_global4.tex} \right] = \left[\input{sections/sec1_results/mat_rig_global4_eval.tex}\right]  $}
+
+\vspace{5pt}
+
+\scalebox{0.67}{$K^G_{V} = \left[\input{sections/sec1_results/mat_rig_global5.tex} \right] = \left[\input{sections/sec1_results/mat_rig_global5_eval.tex}\right]  $}
+
+\vspace{10pt}
+
+Con esto, ensamblamos la matriz de rigidez global del sistema: 
+
+\vspace{5pt}
+
+\scalebox{1}{$K^G = \left[\input{sections/sec1_results/matriz_rig_glob_eval.tex}\right]$}
+
+\vspace{10pt}
+
+Con esto, planteamos la ec. de equilíbrio del sistema:
+
+\vspace{5pt}
+
+\scalebox{0.9}{
+$\left[\input{sections/sec1_results/matriz_rig_glob_eval.tex}\right]
+\begin{bmatrix}
+    u_{1x} \\ u_{1y} \\
+    u_{2x} \\ u_{2y} \\
+    u_{3x} \\ u_{3y} \\
+    u_{4x} \\ u_{4y} \\
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0 \\ 0 \\
+    0 \\ 0 \\
+    0 \\ 0 \\
+    \input{sections/sec1_results/fuerza_x.tex} \\ \input{sections/sec1_results/fuerza_y.tex}
+\end{bmatrix} 
+$}
+
+\vspace{5pt}
+
+Aplicando las condiciones de contorno $  u_{1x} = u_{1y} = u_{3x} = 0 $, obtenemos la ec. reducida del sistema. 
+\vspace{5pt}
+
+$
+\input{sections/sec1_results/atriz_rig_global_sis_reducido.tex}
+\begin{bmatrix}
+    u_{2x} \\ u_{2y} \\
+    u_{3y} \\
+    u_{4x} \\ u_{4y} \\
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0 \\
+    0 \\ 0 \\
+    \input{sections/sec1_results/fuerza_x.tex} \\ \input{sections/sec1_results/fuerza_y.tex}
+\end{bmatrix} 
+$
+
+\vspace{5pt}
+
+Con esto, resolvermos el sistema:
+
+\vspace{5pt}
+$
+\begin{bmatrix}
+    u_{2x} \\ u_{2y} \\
+    u_{3y} \\
+    u_{4x} \\ u_{4y} \\
+\end{bmatrix}
+=
+\input{sections/sec1_results/matriz_rig_global_sis_inv.tex}
+\begin{bmatrix}
+    0 \\
+    0 \\ 0 \\
+    \input{sections/sec1_results/fuerza_x.tex} \\ \input{sections/sec1_results/fuerza_y.tex}
+\end{bmatrix}
+=
+\input{sections/sec1_results/desplazamientos.tex}
+$
+
+\vspace{10pt}
+
+\textbf{Caso B}
+
+\vspace{10pt}
+
+\textbf{Numerar los elementos, escribir la matriz de conectividad y las matrices de rigidez local
+y global a tracción/compresión de cada uno de los 5 elementos}
+
+Para abordar el problema enumeramos los elementos como se muestra en la figura:
+
+\begin{figure}[H]  % [H] fuerza la imagen en el lugar exacto
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/elementos2.png}
+    \label{fig:figura_elementos2}
+\end{figure}
+
+Definimos la matriz de conectividad:
+\[
+\begin{bmatrix}
+1 & 2 \\
+1 & 3 \\
+1 & 4 \\
+2 & 3 \\
+2 & 4 \\
+3 & 4 \\
+\end{bmatrix}
+\]
+
+Teniendo en cuenta la orientación de cada elemento, como se muestra en la figura, tenemos que las matrices de rigidez local para cada elemento serán:
+
+\begin{figure}[H]  % [H] fuerza la imagen en el lugar exacto
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/angulos2.png}
+    \label{fig:figura_angulos2}
+\end{figure}
+
+\vspace{10pt}
+
+\scalebox{0.95}{$K^e_I = \input{sections/sec1_results/mat_rig_local1.tex} = \input{sections/sec1_results/mat_rig_local1_eval.tex}$},
+\vspace{5pt}
+$K^e_{II} = \input{sections/sec1_results/mat_rig_local2.tex} = \input{sections/sec1_results/mat_rig_local2_eval.tex}$\\
+\vspace{5pt}
+$K^e_{III} = \input{sections/sec1_results/mat_rig_local3.tex} = \input{sections/sec1_results/mat_rig_local3_eval.tex} $,
+\vspace{5pt}
+$K^e_{VI} = \input{sections/sec1_results/mat_rig_local4.tex} = \input{sections/sec1_results/mat_rig_local4_eval.tex} $
+\vspace{5pt}
+$K^e_{V} = \input{sections/sec1_results/mat_rig_local5.tex} = \input{sections/sec1_results/mat_rig_local5_eval.tex} $,
+\vspace{5pt}
+$K^e_{VI} = \input{sections/sec1_results/mat_rig_local6.tex} = \input{sections/sec1_results/mat_rig_local6_eval.tex} $
+
+\vspace{10pt}
+
+
+Así se tiene que las matrices de rigidez globales de cada elemento serán:
+
+\vspace{5pt}
+
+\scalebox{0.7}{$K^G_I = \left[\input{sections/sec1_results/mat_rig_global1.tex}\right] = \left[\input{sections/sec1_results/mat_rig_global1_eval.tex}\right]$}
+
+\vspace{5pt}
+
+\scalebox{0.7}{$K^G_{II} = \left[\input{sections/sec1_results/mat_rig_global2.tex}\right]  = \left[\input{sections/sec1_results/mat_rig_global2_eval.tex}\right] $}
+
+\vspace{5pt}
+
+\scalebox{0.63}{$K^G_{III} = \left[\input{sections/sec1_results/mat_rig_global3.tex}\right]  = \left[\input{sections/sec1_results/mat_rig_global3_eval.tex}\right]  $}
+
+\vspace{5pt}
+
+\scalebox{0.7}{$K^G_{VI} = \left[\input{sections/sec1_results/mat_rig_global4.tex} \right] = \left[\input{sections/sec1_results/mat_rig_global4_eval.tex}\right]  $}
+
+\vspace{5pt}
+
+\scalebox{0.67}{$K^G_{V} = \left[\input{sections/sec1_results/mat_rig_global5.tex} \right] = \left[\input{sections/sec1_results/mat_rig_global5_eval.tex}\right]  $}
+
+\vspace{5pt}
+
+\scalebox{0.64}{$K^G_{VI} = \left[\input{sections/sec1_results/mat_rig_global6.tex} \right] = \left[\input{sections/sec1_results/mat_rig_global6_eval.tex}\right]  $}
+
+\vspace{10pt}
+
+Con esto, ensamblamos la matriz de rigidez global del sistema: 
+
+\vspace{5pt}
+
+\scalebox{1}{$K^G = \left[\input{sections/sec1_results/matriz_rig_glob_eval2.tex}\right]$}
+
+\vspace{10pt}
+
+Con esto, planteamos la ec. de equilíbrio del sistema:
+
+\vspace{5pt}
+
+\scalebox{0.8}{
+$\left[\input{sections/sec1_results/matriz_rig_glob_eval2.tex}\right]
+\begin{bmatrix}
+    u_{1x} \\ u_{1y} \\
+    u_{2x} \\ u_{2y} \\
+    u_{3x} \\ u_{3y} \\
+    u_{4x} \\ u_{4y} \\
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0 \\ 0 \\
+    0 \\ 0 \\
+    0 \\ 0 \\
+    \input{sections/sec1_results/fuerza_x.tex} \\ \input{sections/sec1_results/fuerza_y.tex}
+\end{bmatrix} 
+$}
+
+\vspace{5pt}
+
+Aplicando las condiciones de contorno $  u_{1x} = u_{1y} = u_{3x} = 0 $, obtenemos la ec. reducida del sistema. 
+\vspace{5pt}
+
+$
+\input{sections/sec1_results/atriz_rig_global_sis_reducido2.tex}
+\begin{bmatrix}
+    u_{2x} \\ u_{2y} \\
+    u_{3y} \\
+    u_{4x} \\ u_{4y} \\
+\end{bmatrix}
+=
+\begin{bmatrix}
+    0 \\
+    0 \\ 0 \\
+    \input{sections/sec1_results/fuerza_x.tex} \\ \input{sections/sec1_results/fuerza_y.tex}
+\end{bmatrix} 
+$
+
+\vspace{5pt}
+
+Con esto, resolvermos el sistema:
+
+\vspace{5pt}
+$
+\begin{bmatrix}
+    u_{2x} \\ u_{2y} \\
+    u_{3y} \\
+    u_{4x} \\ u_{4y} \\
+\end{bmatrix}
+=
+\input{sections/sec1_results/matriz_rig_global_sis_inv2.tex}
+\begin{bmatrix}
+    0 \\
+    0 \\ 0 \\
+    \input{sections/sec1_results/fuerza_x.tex} \\ \input{sections/sec1_results/fuerza_y.tex}
+\end{bmatrix}
+=
+\input{sections/sec1_results/desplazamientos2.tex}
+$
+
+\vspace{100pt}
+
+%\textbf{Comparación entre ambos casos}
+
+%Si graficamos el desplazamiento del elemento $III$ para ambos casos podemos observar una pequeña diferencia entre ambos
+
+%\[
+%\renewcommand{\arraystretch}{1.5}
+%\begin{array}{|c|c|c|c|c|}
+%\hline
+%A^e_{11} & A^e_{12} & A^e_{13} & A^e_{14} & \cdots \\ \hline
+%A^e_{21} & A^e_{22} & A^e_{23} & A^e_{24} & \cdots \\ \hline
+%A^e_{31} & A^e_{32} & A^e_{33} & A^e_{34} & \cdots \\ \hline
+%^e_{41} & A^e_{42} & A^e_{43} & A^e_{44} & \cdots \\ \hline
+%\vdots   & \vdots   & \vdots   & \vdots   & \ddots \\ \hline
+%\end{array}
+%\]
+
+\textbf{Aunque realmente he calculado mucho más de lo que se refleja en el informe, por falta de tiempo sólo he podido redactar el Problema 1}

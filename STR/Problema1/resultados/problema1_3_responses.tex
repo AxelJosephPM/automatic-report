@@ -1,0 +1,40 @@
+\subsection*{3. Tiempos de respuesta (RMS)}
+El orden de prioridades (menor período $\Rightarrow$ mayor prioridad) es: t3, t2, t4, t1.
+
+\paragraph{Tarea t3}
+$$R_{t3} = 20$$
+Iteraciones:
+$$
+R_{t3}^{(0)} = 20\\
+R_{t3}^{(1)} = 20\\
+$$
+Cumple: $R_{t3} = 20 \le D_{t3} = 100$.\\[0.5em]
+\paragraph{Tarea t2}
+$$R_{t2} = 30 + \left\lceil \frac{R_{t2}}{100}\right\rceil 20$$
+Iteraciones:
+$$
+R_{t2}^{(0)} = 30\\
+R_{t2}^{(1)} = 50\\
+R_{t2}^{(2)} = 50\\
+$$
+Cumple: $R_{t2} = 50 \le D_{t2} = 150$.\\[0.5em]
+\paragraph{Tarea t4}
+$$R_{t4} = 70 + \left\lceil \frac{R_{t4}}{100}\right\rceil 20 + \left\lceil \frac{R_{t4}}{150}\right\rceil 30$$
+Iteraciones:
+$$
+R_{t4}^{(0)} = 70\\
+R_{t4}^{(1)} = 120\\
+R_{t4}^{(2)} = 140\\
+R_{t4}^{(3)} = 140\\
+$$
+Cumple: $R_{t4} = 140 \le D_{t4} = 210$.\\[0.5em]
+\paragraph{Tarea t1}
+$$R_{t1} = 100 + \left\lceil \frac{R_{t1}}{100}\right\rceil 20 + \left\lceil \frac{R_{t1}}{150}\right\rceil 30 + \left\lceil \frac{R_{t1}}{210}\right\rceil 70$$
+Iteraciones:
+$$
+R_{t1}^{(0)} = 100\\
+R_{t1}^{(1)} = 220\\
+R_{t1}^{(2)} = 360\\
+R_{t1}^{(3)} = 410\\
+$$
+Incumple: $R_{t1} = 410 > D_{t1} = 400$.\\[0.5em]

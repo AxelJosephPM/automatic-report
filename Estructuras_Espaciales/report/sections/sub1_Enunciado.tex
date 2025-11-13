@@ -1,0 +1,34 @@
+\subsection{Enunciado del problema}
+
+Se tiene la siguiente estructura en celosía formada por barras que solo soportan esfuerzos de tracción y compresión:
+
+\begin{figure}[H]  % [H] fuerza la imagen en el lugar exacto
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/grafica_enunciado.png}
+    \label{fig:figura_enunciado}
+\end{figure}
+
+Partiendo de unas propiedades base (módulo de elasticidad $E$), geometría (área de la barra $A$), y carga (fuerza aplicada $F$) se aplican las siguientes variaciones a la estructura en función de tu número de DNI:
+
+\begin{itemize}
+    \item Primera cifra DNI [0-4]: la barra que une los nodos 3 y 4 tiene un área $2A$
+    \item Segunda cifra DNI [0-4]: la barra que une los nodos 3 y 4 tiene una rigidez $2E$
+    \item Tercera cifra DNI [0-4]: la barra que une los nodos 2 y 3 tiene un área $0.5A$
+    \item Cuarta cifra DNI [0-4]: la barra que une los nodos 2 y 3 tiene una rigidez $0.5E$
+    \item Quinta cifra DNI [0-4]: la fuerza puntual aplicada en el nodo 4 es $2F$
+    \item Sexta cifra DNI [0-4]: la fuerza puntual aplicada en el nodo 4 es $3F$
+\end{itemize}
+
+Considerando todo lo anterior, resuelve los siguientes apartados:
+
+\begin{enumerate}
+    \item Definir los grados de libertad de la estructura global. \textit{Este apartado es necesario resolverlo correctamente. En caso de fallo, el resto de apartados del problema no se evaluarán.}
+    \item Numerar los elementos, escribir la matriz de conectividad y las matrices de rigidez local y global a tracción/compresión de cada uno de los 5 elementos. (Identificar las constantes de rigidez a tracción/compresión de cada uno de los 5 elementos).
+    \item Ensamblar la matriz de rigidez global de la estructura.
+    \item Calcular el vector de fuerzas generalizadas para la fuerza $F$ sabiendo que es perpendicular con respecto del elemento entre los nodos 3 y 4.
+    \item Repetir el apartado 2 en el caso de que se añada un nuevo elemento entre los nodos 1 y 4 con un área $A$ y rigidez $0.5E$.
+    
+    Se valorará favorablemente la presentación con un mapa de colores ambas matrices de rigidez global.
+    \item Plantear el problema de elementos finitos para el apartado 3 (caso A) y 5 (caso B) identificando condiciones de contorno y ecuaciones a plantear.
+    \item Resolver el problema de elementos finitos en ambos casos. A partir de los resultados obtenidos, comparar el desplazamiento, las deformaciones y los esfuerzos de la barra que va del nodo 3 al 4 en ambos casos. Representar gráficamente estos resultados de manera comparativa.
+\end{enumerate}
